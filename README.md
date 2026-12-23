@@ -19,13 +19,13 @@
 
 # WSM-OS
 
-**Автор · Author:** [AHAPXICT](https://github.com/juv4uk)
+**Автор · Author:** [Анархіст](https://github.com/juv4uk)
 
 Апаратний майданчик виконання для [wsm](https://github.com/juv4uk/wsm).
 
 `wsm` не успадковує історію Lisp/Rust. `wsm-os` теж не успадковує:
-це не продовження старої лабораторії `wsm-os-lisp`, нічого звідти не
-переноситься, окрім самої назви.
+це окрема лінія від `wsm-os-lisp`: реалізації та код між цими
+репозиторіями не змішуються, спільною є лише назва.
 
 Обсяг поза цим ще не визначений. Те, що встановлює `wsm`, тут
 доводиться на реальному залізі — нічого не обіцяється наперед.
@@ -64,7 +64,7 @@ x86 має ADD
 - **Змінена прошивка працює на платі:** образ `H170G3-wsm-bdrflag.22e` із власним знаком записано через Q-Flash, машина завантажується. [Запис](hardware/bios-f22e/modified/README.md).
 - **Обмін з Intel ME знято байт у байт** на цій самій машині: [слід HECI](docs/HECI-HARDWARE-TRACE.md).
 
-Українське меню Setup уже зібрано, але на плату ще не записано. Сама прошивка належить Gigabyte та її постачальникам.
+Українське меню Setup уже зібрано, але на плату ще не записано. Сама прошивка належить Gigabyte та її постачальникам; походження власного перекладу, логотипа й інструментів відокремлено в [NOTICE](hardware/bios-f22e/NOTICE.md).
 
 ## Current evidence (x86 arithmetic milestones)
 
@@ -96,9 +96,9 @@ an operating system ahead of `wsm` asking for one.
 
 ## Ліцензія · ВОЛЬНОСТІ
 
-**Авторство.** Авторська робота в цьому репозиторії є виключно роботою AHAPXICT. Автор не дозволяє применшувати його внесок у розвиток наук і технологій або приписувати його роботу машині чи іншій людині.
+**Авторство.** Авторська робота в цьому репозиторії є виключно роботою Анархіст. Автор не дозволяє применшувати його внесок у розвиток наук і технологій або приписувати його роботу машині чи іншій людині.
 
-**Authorship.** The authored work in this repository is solely the work of AHAPXICT. The author does not permit belittling this contribution to science and technology, or attributing the work to a machine or to another person.
+**Authorship.** The authored work in this repository is solely the work of Анархіст. The author does not permit belittling this contribution to science and technology, or attributing the work to a machine or to another person.
 
 Канонічний текст у [LICENSE](LICENSE) — п'ять речень ВОЛЬНОСТЕЙ. Він визначає принцип вільного користування, вивчення, зміни й творення нового, пам'ятання про волю іншого, недопущення влади над наступниками та прагнення залишати більше можливостей і менше залежності.
 
