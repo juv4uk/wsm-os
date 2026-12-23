@@ -1,9 +1,13 @@
 # Прошивка BIOS F22e — як завантажено
 
+> **Самого архіву тут більше немає.** Прошивка належить Gigabyte, тому
+> 23.12.2026 її прибрано з відкритого сховища. Копія є у творця. Відбиток
+> нижче дозволяє звірити файл, узятий із сайту виробника.
+
 `mb_bios_ga-h170-gaming3_f22e.zip` — завантажено власником напряму з
 сайту Gigabyte 2026-09-02 (папка Downloads у Windows,
-`user\Downloads\mb_bios_ga-h170-gaming3_f22e.zip`), скопійовано сюди
-побайтово ідентично. Не перевиведено, не передзавантажено з дзеркала
+`user\Downloads\mb_bios_ga-h170-gaming3_f22e.zip`), досліджено
+побайтово ідентичну копію. Не перевиведено, не передзавантажено з дзеркала
 третьої сторони.
 
 **SHA-256:** `565154ef1f625557f86a3b3f89a2d106b194b27b73d3441bd87fd508ae3c5b24`
@@ -46,8 +50,8 @@ ROM-файлу всередині zip — `H170G3.22e`, дата `2018-03-09 20:
 ## F22e BIOS firmware — as downloaded (English)
 
 `mb_bios_ga-h170-gaming3_f22e.zip`, downloaded directly by the owner
-from Gigabyte on 2026-09-02, copied here byte-identical (SHA-256
-verified). Contains `H170G3.22e` (8 MiB ROM image, internally
+from Gigabyte on 2026-09-02 (SHA-256 verified). The archive belongs to
+Gigabyte and was removed from this public repository on 2026-12-23. Contains `H170G3.22e` (8 MiB ROM image, internally
 timestamped `2018-03-09 20:47`), `Efiflash.exe` (Gigabyte's flashing
 utility), `autoexec.bat`. Nothing here has been executed or flashed —
 research/provenance copy only.
