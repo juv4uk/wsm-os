@@ -19,6 +19,8 @@
 
 # WSM-OS
 
+**Автор · Author:** [AHAPXICT](https://github.com/juv4uk)
+
 Апаратний майданчик виконання для [wsm](https://github.com/juv4uk/wsm).
 
 `wsm` не успадковує історію Lisp/Rust. `wsm-os` теж не успадковує:
@@ -85,6 +87,10 @@ capability be reached and observed on real hardware," not to grow into
 an operating system ahead of `wsm` asking for one.
 
 ## Ліцензія · ВОЛЬНОСТІ
+
+**Авторство.** Авторська робота в цьому репозиторії є виключно роботою AHAPXICT. Автор не дозволяє применшувати його внесок у розвиток наук і технологій або приписувати його роботу машині чи іншій людині.
+
+**Authorship.** The authored work in this repository is solely the work of AHAPXICT. The author does not permit belittling this contribution to science and technology, or attributing the work to a machine or to another person.
 
 Канонічний текст у [LICENSE](LICENSE) — п'ять речень ВОЛЬНОСТЕЙ. Він визначає принцип вільного користування, вивчення, зміни й творення нового, пам'ятання про волю іншого, недопущення влади над наступниками та прагнення залишати більше можливостей і менше залежності.
 

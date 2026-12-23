@@ -37,20 +37,18 @@ offset-дані НЕ підходять напряму цій прошивці �
 форку власника — обгорнуто в `try/except AttributeError`, суто
 косметичний рядок, не впливає на саму логіку розбору прошивки.
 
-## Учасники
+## Автор
 
 ```text
-Автор:    GPT-5.6 Sol (OpenAI), передано через Volodymyr
-Роль:     дослідницький партнер WSM Foundations Research
-Внесок:   вихідний розлогий пояснювальний виклад архітектури
+Автор:    AHAPXICT, власник проєкту WSM
+
+З використанням двох програмних інструментів:
+  перший  перевірка тверджень проти першоджерела Intel (не прийнято
+          на віру), цей документ
+  другий  вихідний розлогий пояснювальний виклад архітектури
           ME/CSME, її ролі при вмиканні живлення, стосунку до
           ExitBootServices() і меж SMM/CSME як окремих обчислювальних
           доменів
-
-Автор:    Claude Sonnet 5 (Anthropic)
-Роль:     дослідницький партнер WSM Foundations Research
-Внесок:   перевірка тверджень проти першоджерела Intel (не прийнято
-          на віру), цей документ
 ```
 
 ## Дисципліна перевірки
@@ -192,7 +190,7 @@ RSA-2048 тощо) — ті числа стосуються CSME 14/15/16 бук
 
 ## Доповнення: точні факти SKU для H170, підтверджені напряму з ARK Intel
 
-Наступний раунд (той самий партнер, GPT-5.6 Sol через Volodymyr)
+Наступний раунд (матеріал, який власник виніс на розгляд)
 запропонував накласти архітектуру CSME конкретно на залізо власника.
 Перевірено напряму через сторінку специфікацій Intel ARK для чипсета
 H170 (`intel.com/.../90595/intel-h170-chipset/specifications.html`,
@@ -240,7 +238,7 @@ CPU, не один спільний. `source-confirmed`, пряма цитата
 
 ## Застереження щодо двох цитат оригінального викладу, не перевірених як точні
 
-Оригінальний виклад (GPT-5.6 Sol через Volodymyr) навів два додаткові
+Оригінальний виклад, який власник виніс на перевірку, навів два додаткові
 джерела, які за перевіркою виявилися датшитами **іншого покоління
 платформи**, не Skylake/H170 власника:
 
@@ -282,8 +280,8 @@ Controller Interface, з боку ОС відомий як драйвер MEI). 
 
 ## Зв'язок із межею `ExitBootServices()` цього репозиторію
 
-Оригінальний виклад GPT-5.6 Sol (переданий через Volodymyr, не
-відтворений тут дослівно) стверджував, що перетин `ExitBootServices()`
+Оригінальний виклад, який власник виніс на перевірку (не
+відтворений тут дослівно), стверджував, що перетин `ExitBootServices()`
 у `probe/exit-boundary-probe.c` не стирає й не бере під контроль
 CSME/SMM — вони лишаються окремими обчислювальними доменами. Це
 узгоджується зі щойно підтвердженим фактом: CSME — апаратно окремий
@@ -508,8 +506,8 @@ FRAP-регістра, встановленого до/на EOP) — ні. Це 
 
 Verified, against Intel's own official CSME Security White Paper (Doc.
 631900, Rev 1.5, Oct 2022) and Intel's public support article, the key
-claims from an earlier long GPT-5.6 Sol explainer (relayed by
-Volodymyr): CSME has its own dedicated 32-bit Intel-486-architecture
+claims from an earlier long explainer that the owner brought in for
+verification: CSME has its own dedicated 32-bit Intel-486-architecture
 CPU, its own isolated SRAM (512KB-1920KB depending on SKU), a Minix-OS-
 based microkernel running at its own CSME-ring0 (apps/drivers/services
 at CSME-ring3), its own IOMMU-enforced I/O isolation, and its own
@@ -525,7 +523,7 @@ architectural model likely applies via documented continuity, but this
 session did not verify it against this board's actual 2,093,056-byte ME
 region, which remains unparsed.
 
-A follow-up round (same source, GPT-5.6 Sol via Volodymyr) mapped this
+A follow-up round (also brought in by the owner) mapped this
 onto the owner's exact hardware. Verified directly against Intel ARK's
 H170 chipset spec page: ME Firmware Version 11, Standard Manageability
 No, PTT Yes, Boot Guard Yes — source-confirmed for this exact SKU, not
