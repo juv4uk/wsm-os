@@ -1,0 +1,49 @@
+name: Самоперевірка QEMU
+
+# У сховищі два самоперевірні скрипти — scripts/qemu-selftest.sh і
+# scripts/qemu-uefi-selftest.sh, — яких не кликав жоден workflow: обидва
+# наявні workflow лише сторожі. Справжнього образу вони не потребують:
+# перший перевіряє, що закріплені прапорці QEMU (CPU Skylake-Client-v1,
+# SMP, пам'ять, accel, NVMe) приймаються, другий — те саме з прошивкою OVMF.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qemu-samoperevirka.yml'
+      - 'scripts/qemu-selftest.sh'
+      - 'scripts/qemu-uefi-selftest.sh'
+  pull_request:
+    paths:
+      - '.github/workflows/qemu-samoperevirka.yml'
+      - 'scripts/qemu-selftest.sh'
+      - 'scripts/qemu-uefi-selftest.sh'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qemu-samoperevirka:
+    name: Прапорці QEMU і прошивка OVMF
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Поставити QEMU і OVMF
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86 ovmf
+          qemu-system-x86_64 --version | head -1
+
+      - name: Самоперевірка прапорців QEMU
+        run: bash scripts/qemu-selftest.sh
+
+      - name: Самоперевірка з прошивкою OVMF
+        run: |
+          set -euo pipefail
+          code=$(ls /usr/share/OVMF/OVMF_CODE_4M.fd /usr/share/OVMF/OVMF_CODE.fd 2>/dev/null | head -1)
+          vars=$(ls /usr/share/OVMF/OVMF_VARS_4M.fd /usr/share/OVMF/OVMF_VARS.fd 2>/dev/null | head -1)
+          echo "OVMF_CODE=$code OVMF_VARS=$vars"
+          OVMF_CODE="$code" OVMF_VARS="$vars" bash scripts/qemu-uefi-selftest.sh
