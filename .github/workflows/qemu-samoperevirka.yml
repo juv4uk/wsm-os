@@ -43,7 +43,12 @@ jobs:
       - name: Самоперевірка з прошивкою OVMF
         run: |
           set -euo pipefail
-          code=$(ls /usr/share/OVMF/OVMF_CODE_4M.fd /usr/share/OVMF/OVMF_CODE.fd 2>/dev/null | head -1)
-          vars=$(ls /usr/share/OVMF/OVMF_VARS_4M.fd /usr/share/OVMF/OVMF_VARS.fd 2>/dev/null | head -1)
+          code=$(find /usr/share -name 'OVMF_CODE*.fd' 2>/dev/null | head -1 || true)
+          vars=$(find /usr/share -name 'OVMF_VARS*.fd' 2>/dev/null | head -1 || true)
           echo "OVMF_CODE=$code OVMF_VARS=$vars"
+          if [ -z "$code" ] || [ -z "$vars" ]; then
+            echo "прошивки OVMF не знайдено; ось що поставив пакунок ovmf:" >&2
+            dpkg -L ovmf | grep -i '\.fd$' >&2 || true
+            exit 1
+          fi
           OVMF_CODE="$code" OVMF_VARS="$vars" bash scripts/qemu-uefi-selftest.sh
